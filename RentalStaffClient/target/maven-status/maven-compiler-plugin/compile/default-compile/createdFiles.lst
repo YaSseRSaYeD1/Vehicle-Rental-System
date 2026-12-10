@@ -1,0 +1,16 @@
+com\tm352\rentalstaffclient\DashboardFrame$1.class
+com\tm352\rentalstaffclient\soap\VehicleSoapService.class
+com\tm352\rentalstaffclient\LoginFrame.class
+com\tm352\rentalstaffclient\soap\SearchVehicleResponse.class
+com\tm352\rentalstaffclient\soap\VehicleSoapService_Service.class
+com\tm352\rentalstaffclient\DashboardFrame.class
+com\tm352\rentalstaffclient\soap\UpdateVehicleResponse.class
+com\tm352\rentalstaffclient\soap\GetAllVehiclesResponse.class
+com\tm352\rentalstaffclient\soap\package-info.class
+com\tm352\rentalstaffclient\soap\SearchVehicle.class
+com\tm352\rentalstaffclient\soap\UpdateVehicle.class
+com\tm352\rentalstaffclient\SoapConnection.class
+com\tm352\rentalstaffclient\soap\ObjectFactory.class
+com\tm352\rentalstaffclient\soap\GetAllVehicles.class
+com\tm352\rentalstaffclient\RentalStaffClient.class
+com\tm352\rentalstaffclient\soap\Vehicle.class
