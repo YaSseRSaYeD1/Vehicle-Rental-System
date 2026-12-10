@@ -203,4 +203,85 @@ Build the project:
 mvn clean package
 ```
 
-### Step 3: Deploy
+### Step 3: Deploy the Server
+
+Deploy the generated WAR file to GlassFish Server.
+
+The application context path is:
+
+```text
+http://localhost:8080/VehicleRentalServer/
+```
+
+### Step 4: Access the SOAP Web Service
+
+The SOAP WSDL is available at:
+
+```text
+http://localhost:8080/VehicleRentalServer/VehicleSoapService?wsdl
+```
+
+### Step 5: Access the Customer Portal
+
+Open your browser and navigate to:
+
+```text
+http://localhost:8080/VehicleRentalServer/
+```
+
+Log in using the demonstration customer credentials.
+
+### Step 6: Run the Rental Staff Client
+
+Open the `RentalStaffClient` project in NetBeans.
+
+Build the project:
+
+```bash
+mvn clean package
+```
+
+Run `LoginFrame.java` to open the Staff Login window.
+
+Make sure the server is running before starting the desktop client.
+
+## 🧪 Testing and Results
+
+The main system functions were tested successfully.
+
+| Test | Result |
+|---|---|
+| Server Build | Successful |
+| Staff Client Build | Successful |
+| SOAP WSDL Deployment | Successful |
+| Staff Authentication | Successful |
+| View All Vehicles | Successful |
+| Search Vehicle | Successful |
+| Update Vehicle Information | Successful |
+| Customer Authentication | Successful |
+| Invalid Customer Login | Rejected (HTTP 401) |
+| Customer Profile | Successful |
+| Available Vehicles | Successful |
+| Rental History | Successful |
+| Customer Web Portal | Successful |
+
+### Sample Test Data
+
+The demonstration dataset contains four vehicles:
+
+- Toyota Corolla – V001
+- Hyundai Elantra – V002
+- Kia Sportage – V003
+- Nissan Sunny – V004
+
+Three vehicles are available for rent in the initial dataset.
+
+## 🎯 Project Objectives
+
+- Develop a distributed Vehicle Rental System.
+- Implement SOAP and RESTful Web Services.
+- Manage vehicle information using JSON files.
+- Provide separate interfaces for staff and customers.
+- Implement authentication mechanisms.
+- Enable vehicle searching and updating.
+- Provide customer profile and rental history access.
