@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental System - Customer Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #25364a;
+        }
+
+        header {
+            background: #193652;
+            color: white;
+            padding: 24px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        header p {
+            margin: 7px 0 0;
+            font-size: 13px;
+            color: #dce8f3;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            margin-bottom: 25px;
+        }
+
+        .login-panel {
+            max-width: 430px;
+            margin: 65px auto;
+        }
+
+        h2 {
+            color: #193652;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #109478;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #08765e;
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .logout-button {
+            background: #d9534f;
+        }
+
+        .logout-button:hover {
+            background: #b63834;
+        }
+
+        .section-title {
+            margin-bottom: 18px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .profile-item {
+            background: #f3f6fa;
+            padding: 18px;
+            border-radius: 7px;
+        }
+
+        .profile-item strong {
+            display: block;
+            color: #193652;
+            margin-bottom: 8px;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .vehicle-card {
+            border: 1px solid #e1e7ee;
+            border-radius: 9px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .vehicle-card h3 {
+            margin-top: 0;
+            color: #193652;
+        }
+
+        .price {
+            font-size: 19px;
+            color: #109478;
+            font-weight: bold;
+        }
+
+        .available {
+            color: #109478;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e1e7ee;
+            text-align: left;
+        }
+
+        th {
+            background: #193652;
+            color: white;
+        }
+
+        .message {
+            color: #c0392b;
+            margin-top: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 650px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>VEHICLE RENTAL SYSTEM</h1>
+        <p>Customer Portal</p>
+    </div>
+
+    <button id="logoutButton" class="logout-button" hidden>
+        LOGOUT
+    </button>
+</header>
+
+<main>
+
+    <!-- Customer Login -->
+    <section id="loginPanel" class="panel login-panel">
+
+        <h2>Customer Login</h2>
+        <p>Sign in to access your rental account.</p>
+
+        <form id="loginForm">
+
+            <label for="username">Customer ID</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Customer ID"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit" class="login-button">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+    </section>
+
+    <!-- Customer Dashboard -->
+    <section id="dashboard" hidden>
+
+        <div class="panel">
+
+            <h2>Welcome to Your Account</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <strong>Customer ID</strong>
+                    <span id="customerId">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <strong>Customer Name</strong>
+                    <span id="customerName">-</span>
+                </div>
+
+                <div class="profile-item">
+                    <strong>Email Address</strong>
+                    <span id="customerEmail">-</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2 class="section-title">
+                Available Vehicles
+            </h2>
+
+            <div id="vehicleList" class="vehicle-grid">
+                Loading vehicles...
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2 class="section-title">
+                My Rental History
+            </h2>
+
+            <div style="overflow-x:auto">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Rental ID</th>
+                            <th>Vehicle ID</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Total Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    const API_BASE =
+        window.location.origin +
+        "/VehicleRentalServer/resources/customers";
+
+    let authorizationHeader = "";
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    
+async function apiRequest(endpoint) {
+
+    const controller = new AbortController();
+
+    const timeoutId = setTimeout(() => {
+        controller.abort();
+    }, 10000);
+
+    try {
+
+        const response = await fetch(
+            API_BASE + "/" + endpoint,
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json",
+                    "Authorization": authorizationHeader
+                },
+                signal: controller.signal,
+                cache: "no-store"
+            }
+        );
+
+        const responseText = await response.text();
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP " + response.status + ": " + responseText
+            );
+        }
+
+        return responseText
+            ? JSON.parse(responseText)
+            : null;
+
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
+
+    // Customer login
+    document.getElementById("loginForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const message =
+                document.getElementById("loginMessage");
+
+            message.textContent = "Connecting to server...";
+
+            authorizationHeader =
+                "Basic " + btoa(username + ":" + password);
+
+            try {
+
+                const profile = await apiRequest("profile");
+
+                const results = await Promise.all([
+                    apiRequest("vehicles"),
+                    apiRequest("history")
+                ]);
+
+                displayProfile(profile);
+                displayVehicles(results[0]);
+                displayHistory(results[1]);
+
+                document.getElementById("loginPanel").hidden = true;
+                document.getElementById("dashboard").hidden = false;
+                document.getElementById("logoutButton").hidden = false;
+
+                message.textContent = "";
+
+           } catch (error) {
+
+    authorizationHeader = "";
+
+    if (error.name === "AbortError") {
+
+        message.textContent =
+            "Request timed out. Please check the server.";
+
+    } else if (error.message.includes("401")) {
+
+        message.textContent =
+            "Invalid Customer ID or Password.";
+
+    } else {
+
+        message.textContent =
+            "Login failed: " + error.message;
+    }
+}
+
+        });
+
+    // Display customer profile
+    function displayProfile(customer) {
+
+        document.getElementById("customerId").textContent =
+            customer.customerId;
+
+        document.getElementById("customerName").textContent =
+            customer.name;
+
+        document.getElementById("customerEmail").textContent =
+            customer.email;
+    }
+
+    // Display available vehicles
+    function displayVehicles(vehicles) {
+
+        const container =
+            document.getElementById("vehicleList");
+
+        if (!vehicles.length) {
+            container.textContent = "No vehicles are currently available.";
+            return;
+        }
+
+        container.innerHTML = vehicles.map(vehicle => `
+
+            <div class="vehicle-card">
+
+                <h3>${escapeHTML(vehicle.make)}
+                    ${escapeHTML(vehicle.model)}</h3>
+
+                <p>Vehicle ID:
+                    ${escapeHTML(vehicle.vehicleId)}</p>
+
+                <p>Category:
+                    ${escapeHTML(vehicle.category)}</p>
+
+                <p class="price">
+                    ${escapeHTML(vehicle.pricePerDay)} / Day
+                </p>
+
+                <p class="available">
+                    Available for Rent
+                </p>
+
+            </div>
+
+        `).join("");
+    }
+
+    // Display rental history
+    function displayHistory(history) {
+
+        const table =
+            document.getElementById("historyTable");
+
+        if (!history.length) {
+
+            table.innerHTML =
+                '<tr><td colspan="5">No rental history found.</td></tr>';
+
+            return;
+        }
+
+        table.innerHTML = history.map(rental => `
+
+            <tr>
+                <td>${escapeHTML(rental.rentalId)}</td>
+                <td>${escapeHTML(rental.vehicleId)}</td>
+                <td>${escapeHTML(rental.startDate)}</td>
+                <td>${escapeHTML(rental.endDate)}</td>
+                <td>${escapeHTML(rental.totalCost)}</td>
+            </tr>
+
+        `).join("");
+    }
+
+    // Logout
+    document.getElementById("logoutButton")
+        .addEventListener("click", function() {
+
+            authorizationHeader = "";
+
+            document.getElementById("dashboard").hidden = true;
+            document.getElementById("loginPanel").hidden = false;
+            document.getElementById("logoutButton").hidden = true;
+
+            document.getElementById("password").value = "";
+            document.getElementById("loginMessage").textContent = "";
+
+        });
+
+</script>
+
+</body>
+</html>
